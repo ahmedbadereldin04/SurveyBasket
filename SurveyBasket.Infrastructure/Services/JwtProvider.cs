@@ -1,7 +1,4 @@
-﻿using Azure.Core.Serialization;
-using System.Text.Json;
-
-namespace SurveyBasket.Infrastructure.Services;
+﻿namespace SurveyBasket.Infrastructure.Services;
 
 public class JwtProvider(IOptions<JwtOptions> options) : IJwtProvider
 {
@@ -53,7 +50,7 @@ public class JwtProvider(IOptions<JwtOptions> options) : IJwtProvider
 
             return jwtToken.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value;
         }
-        catch 
+        catch
         {
             return null;
         }

@@ -8,7 +8,7 @@ public class VotesController(IQuestionService questionService, IVoteService vote
 {
     private readonly IQuestionService _questionService = questionService;
     private readonly IVoteService _voteService = voteService;
-    
+
     [HttpGet("")]
     public async Task<IActionResult> Start([FromRoute] int pollId, CancellationToken cancellationToken)
     {

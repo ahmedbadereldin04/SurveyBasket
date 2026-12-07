@@ -6,10 +6,10 @@ public class QuestionService(IApplicationDbContext context,
 {
     private readonly IApplicationDbContext _context = context;
     private readonly ILogger<QuestionService> _logger = logger;
-    private readonly HybridCache _hybridCache = hybridCache ;
+    private readonly HybridCache _hybridCache = hybridCache;
     private const string _cachePrefix = "availableQuestions";
 
-    public async Task<Result<PaginatedList<QuestionResponse>>> GetAllAsync(int pollId,RequestFilters filters, CancellationToken cancellationToken = default)
+    public async Task<Result<PaginatedList<QuestionResponse>>> GetAllAsync(int pollId, RequestFilters filters, CancellationToken cancellationToken = default)
     {
         var pollIsExists = await _context.Polls.AnyAsync(x => x.Id == pollId, cancellationToken: cancellationToken);
 

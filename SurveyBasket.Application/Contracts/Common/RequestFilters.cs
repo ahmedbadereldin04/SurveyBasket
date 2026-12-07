@@ -8,5 +8,5 @@ public record RequestFilters
     public string? SortColumn { get; init; }
     public string? SortDirection { get; init; } = "ASC";
 
-    
+
 }

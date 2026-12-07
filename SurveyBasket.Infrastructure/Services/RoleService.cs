@@ -7,7 +7,7 @@ public class RoleService(RoleManager<ApplicationRole> roleManager, ApplicationDb
 
     public async Task<IEnumerable<RoleResponse>> GetAllAsync(bool includeDisabled = false, CancellationToken cancellationToken = default) =>
         await _roleManager.Roles
-            .Where(x => !x.IsDefault && (!x.IsDeleted || includeDisabled ))
+            .Where(x => !x.IsDefault && (!x.IsDeleted || includeDisabled))
             .ProjectToType<RoleResponse>()
             .ToListAsync(cancellationToken);
 
@@ -27,7 +27,7 @@ public class RoleService(RoleManager<ApplicationRole> roleManager, ApplicationDb
     {
         var roleIsExists = await _roleManager.RoleExistsAsync(request.Name);
 
-        if(roleIsExists)
+        if (roleIsExists)
             return Result.Failure<RoleDetailsResponse>(RoleErrors.DuplicatedRole);
 
         var allowedPermissions = Permissions.GetAllPermissions();
@@ -43,7 +43,7 @@ public class RoleService(RoleManager<ApplicationRole> roleManager, ApplicationDb
 
         var result = await _roleManager.CreateAsync(role);
 
-        if(result.Succeeded)
+        if (result.Succeeded)
         {
             var permissions = request.Permissions
                 .Select(x => new IdentityRoleClaim<string>
@@ -65,11 +65,11 @@ public class RoleService(RoleManager<ApplicationRole> roleManager, ApplicationDb
 
         return Result.Failure<RoleDetailsResponse>(new Error(error.Code, error.Description, StatusCodes.Status400BadRequest));
     }
-    public async Task<Result> UpdateAsync(string id,RoleRequest request)
+    public async Task<Result> UpdateAsync(string id, RoleRequest request)
     {
         var roleIsExists = await _roleManager.Roles.AnyAsync(x => x.Name == request.Name && x.Id != id);
 
-        if(roleIsExists)
+        if (roleIsExists)
             return Result.Failure<RoleDetailsResponse>(RoleErrors.DuplicatedRole);
 
         if (await _roleManager.FindByIdAsync(id) is not { } role)
@@ -84,7 +84,7 @@ public class RoleService(RoleManager<ApplicationRole> roleManager, ApplicationDb
 
         var result = await _roleManager.UpdateAsync(role);
 
-        if(result.Succeeded)
+        if (result.Succeeded)
         {
             var currentPermissions = await _context.RoleClaims
                 .Where(x => x.RoleId == id && x.ClaimType == Permissions.Type)

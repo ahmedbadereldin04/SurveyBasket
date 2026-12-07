@@ -65,7 +65,7 @@ public static class DependencyInjection
             .AddSqlServer(name: "database", connectionString: configuration.GetConnectionString("DefaultConnection")!)
             .AddHangfire(options => { options.MinimumAvailableServers = 1; })
             .AddCheck<MailProviderHealthCheck>("mail service");
-            
+
         return services;
     }
 
@@ -147,7 +147,7 @@ public static class DependencyInjection
 
             options.ApiVersionReader = new HeaderApiVersionReader("x-api-version");
         })
-        .AddApiExplorer(options=>
+        .AddApiExplorer(options =>
         {
             options.GroupNameFormat = "'v'V";
             options.SubstituteApiVersionInUrl = true;

@@ -8,7 +8,7 @@ public class QuestionsController(IQuestionService questionService) : ControllerB
 
     [HttpGet("")]
     [HasPermission(Permissions.GetQuestions)]
-    public async Task<IActionResult> GetAll([FromRoute] int pollId, [FromQuery] RequestFilters filters,  CancellationToken cancellationToken = default)
+    public async Task<IActionResult> GetAll([FromRoute] int pollId, [FromQuery] RequestFilters filters, CancellationToken cancellationToken = default)
     {
         var result = await _questionService.GetAllAsync(pollId, filters, cancellationToken);
 
@@ -16,9 +16,9 @@ public class QuestionsController(IQuestionService questionService) : ControllerB
     }
 
 
-    [HttpGet("{id}",Name ="GetQuestion")]
+    [HttpGet("{id}", Name = "GetQuestion")]
     [HasPermission(Permissions.GetQuestions)]
-    public async Task<IActionResult> GetAsync([FromRoute] int pollId,[FromRoute] int id, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> GetAsync([FromRoute] int pollId, [FromRoute] int id, CancellationToken cancellationToken = default)
     {
         var result = await _questionService.GetAsync(pollId, id, cancellationToken);
 
@@ -33,7 +33,7 @@ public class QuestionsController(IQuestionService questionService) : ControllerB
         var result = await _questionService.AddAsync(pollId, request, cancellationToken);
 
         return result.IsSuccess
-            ? CreatedAtRoute("GetQuestion", new { pollId, result.Value.Id },result.Value)
+            ? CreatedAtRoute("GetQuestion", new { pollId, result.Value.Id }, result.Value)
             : result.ToProblem();
     }
 
@@ -41,14 +41,14 @@ public class QuestionsController(IQuestionService questionService) : ControllerB
     [HasPermission(Permissions.UpdateQuestions)]
     public async Task<IActionResult> Update([FromRoute] int pollId, [FromRoute] int id, [FromBody] QuestionRequest request, CancellationToken cancellationToken = default)
     {
-        var result = await _questionService.UpdateAsync(pollId,id, request, cancellationToken);
+        var result = await _questionService.UpdateAsync(pollId, id, request, cancellationToken);
 
         return result.IsSuccess ? NoContent() : result.ToProblem();
     }
 
     [HttpPut("{id}/toggle-status")]
     [HasPermission(Permissions.UpdateQuestions)]
-    public async Task<IActionResult> ToggleStatus([FromRoute] int pollId,[FromRoute] int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> ToggleStatus([FromRoute] int pollId, [FromRoute] int id, CancellationToken cancellationToken)
     {
         var result = await _questionService.ToggleStatusAsync(pollId, id, cancellationToken);
 

@@ -53,9 +53,9 @@ RecurringJob.AddOrUpdate("SendNewPollsNotification", () => notificationService.S
 app.UseCors();
 
 app.UseAuthentication();
-      
+
 app.UseAuthorization();
- 
+
 app.UseRateLimiter();
 
 app.MapControllers();

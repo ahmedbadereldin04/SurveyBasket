@@ -37,7 +37,7 @@ public class UserService(UserManager<ApplicationUser> userManager,
                     u.SelectMany(x => x.Roles)
                 ))
                 .ToListAsync(cancellationToken);
-        
+
 
     public async Task<Result<UserResponse>> GetAsync(string id)
     {
@@ -56,7 +56,7 @@ public class UserService(UserManager<ApplicationUser> userManager,
 
         return Result.Success(response);
     }
-    
+
     public async Task<Result<UserResponse>> AddAsync(CreateUserRequest request, CancellationToken cancellationToken = default)
     {
         var emailIsExists = await _userManager.Users.AnyAsync(x => x.Email == request.Email, cancellationToken);
@@ -66,14 +66,14 @@ public class UserService(UserManager<ApplicationUser> userManager,
 
         var allowedRoles = await _roleService.GetAllAsync(cancellationToken: cancellationToken);
 
-        if(request.Roles.Except(allowedRoles.Select(x=>x.Name)).Any())
+        if (request.Roles.Except(allowedRoles.Select(x => x.Name)).Any())
             return Result.Failure<UserResponse>(UserErrors.InvalidRoles);
 
         var user = request.Adapt<ApplicationUser>();
 
         var result = await _userManager.CreateAsync(user, request.Password);
 
-        if(result.Succeeded)
+        if (result.Succeeded)
         {
             await _userManager.AddToRolesAsync(user, request.Roles);
 
@@ -87,16 +87,16 @@ public class UserService(UserManager<ApplicationUser> userManager,
         return Result.Failure<UserResponse>(new Error(error.Code, error.Description, StatusCodes.Status400BadRequest));
     }
 
-    public async Task<Result> UpdateAsync(string id,UpdateUserRequest request, CancellationToken cancellationToken = default)
+    public async Task<Result> UpdateAsync(string id, UpdateUserRequest request, CancellationToken cancellationToken = default)
     {
-        var emailIsExists = await _userManager.Users.AnyAsync(x => x.Email == request.Email && x.Id !=id, cancellationToken);
+        var emailIsExists = await _userManager.Users.AnyAsync(x => x.Email == request.Email && x.Id != id, cancellationToken);
 
         if (emailIsExists)
             return Result.Failure(UserErrors.DuplicatedEmail);
 
         var allowedRoles = await _roleService.GetAllAsync(cancellationToken: cancellationToken);
 
-        if(request.Roles.Except(allowedRoles.Select(x=>x.Name)).Any())
+        if (request.Roles.Except(allowedRoles.Select(x => x.Name)).Any())
             return Result.Failure(UserErrors.InvalidRoles);
 
         if (await _userManager.FindByIdAsync(id) is not { } user)
@@ -106,7 +106,7 @@ public class UserService(UserManager<ApplicationUser> userManager,
 
         var result = await _userManager.UpdateAsync(user);
 
-        if(result.Succeeded)
+        if (result.Succeeded)
         {
             await _context.UserRoles
                 .Where(x => x.UserId == id)
@@ -131,7 +131,7 @@ public class UserService(UserManager<ApplicationUser> userManager,
 
         var result = await _userManager.UpdateAsync(user);
 
-        if(result.Succeeded)
+        if (result.Succeeded)
             return Result.Success();
 
         var error = result.Errors.First();
@@ -145,9 +145,9 @@ public class UserService(UserManager<ApplicationUser> userManager,
             return Result.Failure(UserErrors.UserNotFound);
 
 
-        var result = await _userManager.SetLockoutEndDateAsync(user,null);
+        var result = await _userManager.SetLockoutEndDateAsync(user, null);
 
-        if(result.Succeeded)
+        if (result.Succeeded)
             return Result.Success();
 
         var error = result.Errors.First();
@@ -177,8 +177,8 @@ public class UserService(UserManager<ApplicationUser> userManager,
             .Where(x => x.Id == userId)
             .ExecuteUpdateAsync(setters =>
                 setters
-                    .SetProperty(x=>x.FirstName,request.FirstName)
-                    .SetProperty(x=>x.LastName,request.LastName)
+                    .SetProperty(x => x.FirstName, request.FirstName)
+                    .SetProperty(x => x.LastName, request.LastName)
                     , cancellationToken
             );
 
@@ -190,7 +190,7 @@ public class UserService(UserManager<ApplicationUser> userManager,
     {
         var user = await _userManager.FindByIdAsync(userId);
 
-       var result = await _userManager.ChangePasswordAsync(user!, request.CurrentPassword, request.NewPassword);
+        var result = await _userManager.ChangePasswordAsync(user!, request.CurrentPassword, request.NewPassword);
 
         if (result.Succeeded)
             return Result.Success();

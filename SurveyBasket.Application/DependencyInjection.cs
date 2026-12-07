@@ -17,7 +17,7 @@ public static class DependencyInjection
         services.AddFluentValidationConfig();
 
         return services;
-    } 
+    }
 
     private static IServiceCollection AddMapsterConfig(this IServiceCollection services)
     {
@@ -38,5 +38,5 @@ public static class DependencyInjection
         return services;
     }
 
-    
+
 }

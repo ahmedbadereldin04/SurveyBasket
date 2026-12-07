@@ -8,7 +8,7 @@ public class PaginatedList<T>(List<T> items, int pageNumber, int count, int page
     public bool HasPreviosPage => PageNumber > 1;
     public bool HasNextPage => PageNumber < TotalPages;
 
-    public static async Task<PaginatedList<T>> CreatedAsync(IQueryable<T> source, int pageNumber, int pageSize, CancellationToken cancellationToken =default)
+    public static async Task<PaginatedList<T>> CreatedAsync(IQueryable<T> source, int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
         var count = await source.CountAsync(cancellationToken);
         var items = await source.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync(cancellationToken);

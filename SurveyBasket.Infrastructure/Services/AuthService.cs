@@ -1,6 +1,4 @@
-﻿using SurveyBasket.Infrastructure.Common.Consts;
-
-namespace SurveyBasket.Infrastructure.Services;
+﻿namespace SurveyBasket.Infrastructure.Services;
 
 public class AuthService(UserManager<ApplicationUser> userManager,
     SignInManager<ApplicationUser> signInManager,
@@ -17,28 +15,26 @@ public class AuthService(UserManager<ApplicationUser> userManager,
     private readonly IEmailSender _emailSender = emailSender;
     private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
     private readonly ApplicationDbContext _context = context;
-    private readonly int _refreshTokenExpiryDays = 14; // Default expiration time in days
+    private readonly int _refreshTokenExpiryDays = 14;
 
 
     public async Task<Result<AuthResponse>> GetTokenAsync(string email, string password, CancellationToken cancellationToken = default)
     {
-        //chech user?
 
         if (await _userManager.FindByEmailAsync(email) is not { } user)
             return Result.Failure<AuthResponse>(UserErrors.InvalidCredentials);
 
-        if(user.IsDisabled)
+        if (user.IsDisabled)
             return Result.Failure<AuthResponse>(UserErrors.DisabledUser);
 
-        var result = await _signInManager.PasswordSignInAsync(user, password,false, true);
+        var result = await _signInManager.PasswordSignInAsync(user, password, false, true);
 
         if (result.Succeeded)
         {
             var (userRoles, userPermissions) = await GetUserRolesAndPermissions(user, cancellationToken);
-            //generate jwt token
+
             var (token, expiresIn) = _jwtProvider.GenerateToken(user, userRoles, userPermissions);
 
-            //generate refresh token
             var refreshToken = GenerateRefreshToken();
             var refreshTokenExpiration = DateTime.UtcNow.AddDays(_refreshTokenExpiryDays);
             user.RefreshTokens.Add(new RefreshToken
@@ -49,7 +45,7 @@ public class AuthService(UserManager<ApplicationUser> userManager,
             await _userManager.UpdateAsync(user);
 
             var response = new AuthResponse(user.Id, user.Email, user.FirstName, user.LastName, token, expiresIn * 60, refreshToken, refreshTokenExpiration);
-            //return token
+
             return Result.Success(response);
         }
 
@@ -78,7 +74,7 @@ public class AuthService(UserManager<ApplicationUser> userManager,
         if (user.IsDisabled)
             return Result.Failure<AuthResponse>(UserErrors.DisabledUser);
 
-        if (user.LockoutEnd>DateTime.UtcNow)
+        if (user.LockoutEnd > DateTime.UtcNow)
             return Result.Failure<AuthResponse>(UserErrors.LockedUser);
 
         var userRefreshToken = user.RefreshTokens.FirstOrDefault(rt => rt.Token == refreshToken && rt.IsActive);
@@ -314,7 +310,7 @@ public class AuthService(UserManager<ApplicationUser> userManager,
                                      select p.ClaimValue!)
                                    .Distinct()
                                    .ToListAsync(cancellationToken);
-        
+
 
         return (userRoles, userPermissions);
     }

@@ -4,7 +4,7 @@ public class ResultService(IApplicationDbContext context) : IResultService
 {
     private readonly IApplicationDbContext _context = context;
 
-    public async Task<Result<PollVotesResponse>> GetPollVotesAsync(int pollId,CancellationToken cancellationToken = default)
+    public async Task<Result<PollVotesResponse>> GetPollVotesAsync(int pollId, CancellationToken cancellationToken = default)
     {
         var pollVotes = await _context.Polls
             .Where(x => x.Id == pollId)
@@ -25,7 +25,7 @@ public class ResultService(IApplicationDbContext context) : IResultService
             : Result.Success(pollVotes);
     }
 
-    public async Task<Result<IEnumerable<VotesPerDayResponse>>> GetVotesPerDayAsync(int pollId,CancellationToken cancellationToken = default)
+    public async Task<Result<IEnumerable<VotesPerDayResponse>>> GetVotesPerDayAsync(int pollId, CancellationToken cancellationToken = default)
     {
         var pollIsExists = await _context.Polls.AnyAsync(x => x.Id == pollId, cancellationToken: cancellationToken);
         if (!pollIsExists)
@@ -33,7 +33,7 @@ public class ResultService(IApplicationDbContext context) : IResultService
 
         var votesPerDay = await _context.Votes
             .Where(v => v.PollId == pollId)
-            .GroupBy(v => new {Date = DateOnly.FromDateTime(v.SubmittedOn)})
+            .GroupBy(v => new { Date = DateOnly.FromDateTime(v.SubmittedOn) })
             .Select(g => new VotesPerDayResponse(
                 g.Key.Date,
                 g.Count()
@@ -43,7 +43,7 @@ public class ResultService(IApplicationDbContext context) : IResultService
         return Result.Success<IEnumerable<VotesPerDayResponse>>(votesPerDay);
     }
 
-    public async Task<Result<IEnumerable<VotesPerQuestionResponse>>> GetVotesPerQuestionAsync(int pollId,CancellationToken cancellationToken = default)
+    public async Task<Result<IEnumerable<VotesPerQuestionResponse>>> GetVotesPerQuestionAsync(int pollId, CancellationToken cancellationToken = default)
     {
         var pollIsExists = await _context.Polls.AnyAsync(x => x.Id == pollId, cancellationToken: cancellationToken);
         if (!pollIsExists)
@@ -62,7 +62,7 @@ public class ResultService(IApplicationDbContext context) : IResultService
             ))
             .ToListAsync(cancellationToken);
 
-        
+
         return Result.Success<IEnumerable<VotesPerQuestionResponse>>(votesPerQuestion);
     }
 }
