@@ -41,5 +41,5 @@ public class ConfigureSwaggerOptions(IApiVersionDescriptionProvider provider) : 
             Title = "Survey Basket API",
             Version = description.ApiVersion.ToString(),
             Description = $"API Description.{(description.IsDeprecated ? " This API version has been deprecated." : string.Empty)}",
-        };
+        }; 
 }

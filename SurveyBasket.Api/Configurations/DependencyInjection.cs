@@ -9,8 +9,8 @@ public static class DependencyInjection
         services.AddEndpointsApiExplorer();
 
         // Add Swagger Configurations ─────────────────────────────────────────────────────────
-        services
-            .AddSwaggerConfig(config);
+        services.AddSwaggerConfig(config);
+
 
         // CORS ─────────────────────────────────────────────────────────
         services.AddCORSConfig(config);
@@ -45,13 +45,12 @@ public static class DependencyInjection
 
             options.OperationFilter<SwaggerDefaultValues>();
         });
-               
+
         services.AddTransient<IConfigureOptions<SwaggerGenOptions>, ConfigureSwaggerOptions>();
 
         return services;
     }
-        
-     
+
     private static IServiceCollection AddCORSConfig(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddCors(options =>

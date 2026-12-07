@@ -22,11 +22,11 @@ public static class DependencyInjention
             provider.GetRequiredService<ApplicationDbContext>());
 
         services.AddScoped<IAuthService, AuthService>();
-        services.AddScoped<IJwtProvider, JwtProvider>();
         services.AddScoped<IEmailSender, EmailService>();
+        services.AddScoped<IJwtProvider, JwtProvider>();
         services.AddScoped<INotificationService, NotificationService>();
-        services.AddScoped<IUserService, UserService>();
         services.AddScoped<IRoleService, RoleService>();
+        services.AddScoped<IUserService, UserService>();
 
 
         // Add Auth Config ─────────────────────────────────────────────────────────
