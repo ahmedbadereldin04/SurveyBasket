@@ -1,13 +1,11 @@
 ﻿#nullable disable
 
-#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+#pragma warning disable CA1814
 
 namespace SurveyBasket.Infrastructure.Migrations;
 
-/// <inheritdoc />
 public partial class SeedIdentityTables : Migration
 {
-    /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.InsertData(
@@ -51,7 +49,6 @@ public partial class SeedIdentityTables : Migration
             values: new object[] { "01a1e48b-3d28-773d-9710-77a362969017", "01a1e0c4-fa3e-7fdf-9d16-a039b18cb9ad" });
     }
 
-    /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.DeleteData(

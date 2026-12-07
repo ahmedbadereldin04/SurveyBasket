@@ -2,10 +2,8 @@
 
 namespace SurveyBasket.Infrastructure.Migrations
 {
-    /// <inheritdoc />
     public partial class AddIdentityTables : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
@@ -195,7 +193,6 @@ namespace SurveyBasket.Infrastructure.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(

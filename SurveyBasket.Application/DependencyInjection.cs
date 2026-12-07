@@ -4,16 +4,13 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        // Services ──────────────────────────────────────────────────────────
         services.AddScoped<IPollService, PollService>();
         services.AddScoped<IQuestionService, QuestionService>();
         services.AddScoped<IVoteService, VoteService>();
         services.AddScoped<IResultService, ResultService>();
 
-        // Add Mapster ──────────────────────────────────────────────────────────
         services.AddMapsterConfig();
 
-        // Add Validation ──────────────────────────────────────────────────────────
         services.AddFluentValidationConfig();
 
         return services;

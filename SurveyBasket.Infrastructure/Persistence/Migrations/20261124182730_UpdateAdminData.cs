@@ -2,10 +2,8 @@
 
 namespace SurveyBasket.Infrastructure.Migrations
 {
-    /// <inheritdoc />
     public partial class UpdateAdminData : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.UpdateData(
@@ -16,7 +14,6 @@ namespace SurveyBasket.Infrastructure.Migrations
                 values: new object[] { "Ahmed", "Badereldin", "ADMIN", "admin" });
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.UpdateData(

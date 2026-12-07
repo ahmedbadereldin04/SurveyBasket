@@ -2,10 +2,8 @@
 
 namespace SurveyBasket.Infrastructure.Migrations
 {
-    /// <inheritdoc />
     public partial class AddAuditColumnsToPollsTable : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<string>(
@@ -60,7 +58,6 @@ namespace SurveyBasket.Infrastructure.Migrations
                 principalColumn: "Id");
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropForeignKey(

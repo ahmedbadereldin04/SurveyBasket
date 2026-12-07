@@ -41,15 +41,9 @@ public class QuestionService(IApplicationDbContext context,
 
     public async Task<Result<IEnumerable<QuestionResponse>>> GetAvailableAsync(int pollId, string userId, CancellationToken cancellationToken = default)
     {
-        //var hasVote = await _context.Votes.AnyAsync(x => x.PollId == pollId && x.UserId == userId, cancellationToken);
 
-        //if (hasVote)
-        //    return Result.Failure<IEnumerable<QuestionResponse>>(VoteErrors.DuplicatedVote);
 
-        //var pollIsExists = await _context.Polls.AnyAsync(x => x.Id == pollId && x.IsPublished && x.StartsAt <= DateOnly.FromDateTime(DateTime.UtcNow) && x.EndsAt >= DateOnly.FromDateTime(DateTime.UtcNow), cancellationToken);
 
-        //if (!pollIsExists)
-        //    return Result.Failure<IEnumerable<QuestionResponse>>(PollErrors.PollNotFound);
 
         var cacheKey = $"{_cachePrefix}-{pollId}";
 
@@ -132,10 +126,8 @@ public class QuestionService(IApplicationDbContext context,
 
         question.Content = request.Content;
 
-        //current answers
         var currentAnswers = question.Answers.Select(x => x.Content).ToList();
 
-        //add new answer
         var newAnswers = request.Answers.Except(currentAnswers).ToList();
 
         newAnswers.ForEach(answer =>

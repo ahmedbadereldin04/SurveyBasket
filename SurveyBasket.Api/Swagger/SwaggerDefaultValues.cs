@@ -6,7 +6,7 @@ public class SwaggerDefaultValues : IOperationFilter
     {
         var apiDescription = context.ApiDescription;
 
-        operation.Deprecated |= apiDescription.IsDeprecated;//IsDeprecated();
+        operation.Deprecated |= apiDescription.IsDeprecated;
 
         if (operation.Parameters == null)
         {

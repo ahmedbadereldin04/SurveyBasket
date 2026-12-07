@@ -1,11 +1,9 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// Register Application and Infrastructure services
 builder.Services.AddInfrastructure(builder.Configuration)
     .AddApi(builder.Configuration)
     .AddApplication();
 
-// Configure application logging with Serilog
 builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration)
 );
@@ -41,7 +39,6 @@ app.UseHangfireDashboard("/jobs", new DashboardOptions
         }
     ],
     DashboardTitle = "Survey Basket Dashboard",
-    //IsReadOnlyFunc = (DashboardContext context) => true
 });
 
 var scopeFactory = app.Services.GetRequiredService<IServiceScopeFactory>();

@@ -46,11 +46,6 @@ public class UserService(UserManager<ApplicationUser> userManager,
 
         var userRoles = await _userManager.GetRolesAsync(user);
 
-        //IList<string> userRoles = await (from ur in _context.UserRoles
-        //                                 join r in _context.Roles on ur.RoleId equals r.Id
-        //                                 where ur.UserId == user.Id && !r.IsDefault
-        //                                 select r.Name!)
-        //                            .ToListAsync();
 
         var response = (user, userRoles).Adapt<UserResponse>();
 
@@ -167,11 +162,8 @@ public class UserService(UserManager<ApplicationUser> userManager,
 
     public async Task<Result> UpdateProfileAsync(string userId, UpdateProfileRequest request, CancellationToken cancellationToken = default)
     {
-        //var user = await _userManager.FindByIdAsync(userId);
 
-        //user = request.Adapt(user);
 
-        //await _userManager.UpdateAsync(user!);
 
         await _userManager.Users
             .Where(x => x.Id == userId)
