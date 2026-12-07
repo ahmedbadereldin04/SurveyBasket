@@ -7,7 +7,7 @@ public class RoleService(RoleManager<ApplicationRole> roleManager, ApplicationDb
 
     public async Task<IEnumerable<RoleResponse>> GetAllAsync(bool includeDisabled = false, CancellationToken cancellationToken = default) =>
         await _roleManager.Roles
-            .Where(x => !x.IsDefault && (!x.IsDeleted || (includeDisabled )))
+            .Where(x => !x.IsDefault && (!x.IsDeleted || includeDisabled ))
             .ProjectToType<RoleResponse>()
             .ToListAsync(cancellationToken);
 
