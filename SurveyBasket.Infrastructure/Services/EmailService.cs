@@ -13,7 +13,6 @@ public class EmailService(IOptions<MailSettings> mailSettings, ILogger<EmailServ
             Subject = subject,
         };
 
-        //Set the sender's display name and email address from appsettings
         message.From.Add(new MailboxAddress(_mailSettings.DisplayName, _mailSettings.Mail));
 
         message.To.Add(MailboxAddress.Parse(email));

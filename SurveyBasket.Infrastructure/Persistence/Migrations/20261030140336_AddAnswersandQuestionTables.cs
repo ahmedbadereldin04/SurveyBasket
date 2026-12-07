@@ -2,10 +2,8 @@
 
 namespace SurveyBasket.Infrastructure.Migrations
 {
-    /// <inheritdoc />
     public partial class AddAnswersandQuestionTables : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropForeignKey(
@@ -100,7 +98,6 @@ namespace SurveyBasket.Infrastructure.Migrations
                 onDelete: ReferentialAction.Restrict);
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropForeignKey(

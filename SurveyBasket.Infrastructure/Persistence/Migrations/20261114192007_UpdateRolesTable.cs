@@ -2,10 +2,8 @@
 
 namespace SurveyBasket.Infrastructure.Migrations
 {
-    /// <inheritdoc />
     public partial class UpdateRolesTable : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropForeignKey(
@@ -35,7 +33,6 @@ namespace SurveyBasket.Infrastructure.Migrations
                 defaultValue: false);
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
