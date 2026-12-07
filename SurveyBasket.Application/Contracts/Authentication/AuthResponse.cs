@@ -10,4 +10,4 @@ public record AuthResponse
     int ExpiresIn,
     string RefreshToken,
     DateTime RefreshTokenExpiration
-); 
+);

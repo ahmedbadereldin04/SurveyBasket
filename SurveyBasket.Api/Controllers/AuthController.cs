@@ -9,7 +9,7 @@ public class AuthController(IAuthService authService, ILogger<AuthController> lo
     private readonly IAuthService _authService = authService;
     private readonly ILogger<AuthController> _logger = logger;
 
-   
+
 
     [HttpPost("")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken cancellationToken)
@@ -46,7 +46,7 @@ public class AuthController(IAuthService authService, ILogger<AuthController> lo
     }
 
     [HttpPost("confirm-email")]
-    public async Task<IActionResult> ConfirmEmail([FromBody] ConfirmEmailRequest request,CancellationToken cancellationToken)
+    public async Task<IActionResult> ConfirmEmail([FromBody] ConfirmEmailRequest request, CancellationToken cancellationToken)
     {
         var result = await _authService.ConfirmEmailAsync(request);
 
@@ -54,7 +54,7 @@ public class AuthController(IAuthService authService, ILogger<AuthController> lo
     }
 
     [HttpPost("resend-confirmation-email")]
-    public async Task<IActionResult> ConfirmEmail([FromBody] ResendConfirmationEmailRequest request,CancellationToken cancellationToken)
+    public async Task<IActionResult> ConfirmEmail([FromBody] ResendConfirmationEmailRequest request, CancellationToken cancellationToken)
     {
         var result = await _authService.ResendConfirmationEmailRequestAsync(request);
 

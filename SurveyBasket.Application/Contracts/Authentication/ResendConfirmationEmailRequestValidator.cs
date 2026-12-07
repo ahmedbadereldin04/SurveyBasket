@@ -1,4 +1,4 @@
-﻿ namespace SurveyBasket.Application.Contracts.Authentication;
+﻿namespace SurveyBasket.Application.Contracts.Authentication;
 
 public class ResendConfirmationEmailRequestValidator : AbstractValidator<ResendConfirmationEmailRequest>
 {

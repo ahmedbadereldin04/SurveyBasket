@@ -7,8 +7,8 @@ public class UserRoleConfiguration : IEntityTypeConfiguration<IdentityUserRole<s
 
         builder.HasData(new IdentityUserRole<string>
         {
-            UserId=DefaultUsers.Admin.Id,
-            RoleId= DefaultRoles.Admin.Id
+            UserId = DefaultUsers.Admin.Id,
+            RoleId = DefaultRoles.Admin.Id
         });
     }
 }

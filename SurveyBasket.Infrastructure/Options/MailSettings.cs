@@ -14,6 +14,6 @@ public class MailSettings
     [Required]
     public string Host { get; set; } = string.Empty;
 
-    [Range(100,999)]
+    [Range(100, 999)]
     public int Port { get; set; }
 }

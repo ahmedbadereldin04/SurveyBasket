@@ -1,6 +1,6 @@
 ﻿namespace SurveyBasket.Infrastructure.Persistence;
 
-public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options,IHttpContextAccessor httpContextAccessor) :
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IHttpContextAccessor httpContextAccessor) :
     IdentityDbContext<ApplicationUser, ApplicationRole, string>(options), IApplicationDbContext
 {
     private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
@@ -32,15 +32,15 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     {
         var entries = ChangeTracker.Entries<AuditableEntity>();
 
-        foreach(var entityEntry in entries)
+        foreach (var entityEntry in entries)
         {
             var currentUserId = _httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-            if(entityEntry.State == EntityState.Added)
+            if (entityEntry.State == EntityState.Added)
             {
                 entityEntry.Property(x => x.CreatedById).CurrentValue = currentUserId;
             }
-            else if(entityEntry.State == EntityState.Modified)
+            else if (entityEntry.State == EntityState.Modified)
             {
                 entityEntry.Property(x => x.UpdatedById).CurrentValue = currentUserId;
                 entityEntry.Property(x => x.UpdatedOn).CurrentValue = DateTime.UtcNow;

@@ -86,7 +86,7 @@ public static class DependencyInjention
         return services;
     }
 
-    private static IServiceCollection AddBackgroundJobsConfig(this IServiceCollection services,IConfiguration configuration)
+    private static IServiceCollection AddBackgroundJobsConfig(this IServiceCollection services, IConfiguration configuration)
     {
 
         services.AddHangfire(config => config

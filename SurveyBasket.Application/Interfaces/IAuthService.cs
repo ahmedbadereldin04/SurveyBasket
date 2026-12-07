@@ -10,4 +10,4 @@ public interface IAuthService
     Task<Result> ResendConfirmationEmailRequestAsync(ResendConfirmationEmailRequest request);
     Task<Result> SendResetPasswordCodeAsync(string email);
     Task<Result> ResetPasswordAsync(ResetPasswordRequest request);
-} 
+}
