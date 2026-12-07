@@ -1,6 +1,4 @@
-﻿using SurveyBasket.Infrastructure.Common.Consts;
-
-namespace SurveyBasket.Infrastructure.Persistence.Configurations;
+﻿namespace SurveyBasket.Infrastructure.Persistence.Configurations;
 
 public class UserConfiguration : IEntityTypeConfiguration<ApplicationUser>
 {
@@ -21,17 +19,17 @@ public class UserConfiguration : IEntityTypeConfiguration<ApplicationUser>
 
         builder.HasData(new ApplicationUser
         {
-            Id = DefaultUsers.AdminId,
+            Id = DefaultUsers.Admin.Id,
             FirstName = "Ahmed",
             LastName = "Badereldin",
-            UserName = DefaultUsers.AdminUserName,
-            NormalizedUserName = DefaultUsers.AdminUserName.ToUpper(),
-            Email = DefaultUsers.AdminEmail,
-            NormalizedEmail = DefaultUsers.AdminEmail.ToUpper(),
-            SecurityStamp = DefaultUsers.AdminSecurityStamp,
-            ConcurrencyStamp = DefaultUsers.AdminConcurrencyStamp,
+            UserName = DefaultUsers.Admin.UserName,
+            NormalizedUserName = DefaultUsers.Admin.UserName.ToUpper(),
+            Email = DefaultUsers.Admin.Email,
+            NormalizedEmail = DefaultUsers.Admin.Email.ToUpper(),
+            SecurityStamp = DefaultUsers.Admin.SecurityStamp,
+            ConcurrencyStamp = DefaultUsers.Admin.ConcurrencyStamp,
             EmailConfirmed = true,
-            PasswordHash = DefaultUsers.AdminPasswordHash
+            PasswordHash = DefaultUsers.Admin.PasswordHash
         });
 
     }
