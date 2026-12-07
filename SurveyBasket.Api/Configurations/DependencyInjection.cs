@@ -4,31 +4,23 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApi(this IServiceCollection services, IConfiguration config)
     {
-        // Add Controllers Configurations ─────────────────────────────────────────────────────
         services.AddControllers();
         services.AddEndpointsApiExplorer();
 
-        // Add Swagger Configurations ─────────────────────────────────────────────────────────
         services.AddSwaggerConfig(config);
 
 
-        // CORS ─────────────────────────────────────────────────────────
         services.AddCORSConfig(config);
 
-        // Exception Handler ─────────────────────────────────────────────────────────
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
 
-        // Health Checks ─────────────────────────────────────────────────────────
         services.AddHealthChecksConfig(config);
 
-        // Rate Limiting ─────────────────────────────────────────────────────────
         services.AddRateLimiterConfig(config);
 
-        // API Versioning ─────────────────────────────────────────────────────────
         services.AddApiVersioningConfig();
 
-        // Permissions ─────────────────────────────────────────────────────────
         services.AddTransient<IAuthorizationHandler, PermissionAuthorizationHandler>();
         services.AddTransient<IAuthorizationPolicyProvider, PermissionAuthorizationPolicyProvider>();
 

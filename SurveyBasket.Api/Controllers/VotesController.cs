@@ -2,7 +2,7 @@
 
 [Route("api/polls/{pollId}/vote")]
 [ApiController]
-[Authorize(Roles =DefaultRoles.Member)]
+[Authorize(Roles = DefaultRoles.Member.Name)]
 [EnableRateLimiting(RateLimiters.ConcurrencyLimiter)]
 public class VotesController(IQuestionService questionService, IVoteService voteService) : ControllerBase
 {
