@@ -9,7 +9,6 @@ public static class DependencyInjention
         var connectionString = configuration.GetConnectionString("DefaultConnection") ??
             throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
-        // Hangfire ──────────────────────────────────────────────────────────
         services.AddBackgroundJobsConfig(configuration);
 
 
@@ -17,7 +16,6 @@ public static class DependencyInjention
             options.UseSqlServer(connectionString));
 
 
-        // Services ─────────────────────────────────────────────────────────
         services.AddScoped<IApplicationDbContext>(provider =>
             provider.GetRequiredService<ApplicationDbContext>());
 
@@ -29,16 +27,15 @@ public static class DependencyInjention
         services.AddScoped<IUserService, UserService>();
 
 
-        // Add Auth Config ─────────────────────────────────────────────────────────
         services.AddAuthConfig(configuration);
 
-        // Add Hybrid Cache
         services.AddHybridCache();
 
-        // Add email configuration
-        services.Configure<MailSettings>(configuration.GetSection(nameof(MailSettings)));
+        services.AddOptions<MailSettings>()
+            .BindConfiguration(nameof(MailSettings))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
 
-        // Add HttpContextAccessor
         services.AddHttpContextAccessor();
 
 
