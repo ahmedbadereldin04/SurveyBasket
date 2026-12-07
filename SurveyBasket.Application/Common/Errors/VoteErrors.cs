@@ -1,6 +1,6 @@
 ﻿namespace SurveyBasket.Application.Common.Errors;
 
-public static class VoteErrors
+public record VoteErrors
 {
     public static readonly Error InvalidQuestions =
         new("Vote.InvalidQuestions", "Invalid questions", StatusCodes.Status400BadRequest);

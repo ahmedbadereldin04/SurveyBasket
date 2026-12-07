@@ -1,6 +1,6 @@
 ﻿namespace SurveyBasket.Application.Common.Errors;
 
-public static class UserErrors
+public record UserErrors
 {
     public static readonly Error InvalidCredentials = 
         new("User.InvalidCredentials", "Invalid email or password", StatusCodes.Status401Unauthorized);
