@@ -15,7 +15,6 @@ public class UserConfiguration : IEntityTypeConfiguration<ApplicationUser>
         builder.Property(p => p.LastName)
             .HasMaxLength(100);
 
-        //Default Data
 
         builder.HasData(new ApplicationUser
         {
